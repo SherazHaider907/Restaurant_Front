@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Order Tracking{% endblock title %}
+
+{% block maincontent %}
+<section class="container mx-auto px-6 py-12">
+  <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Track your order</h2>
+      <p class="text-sm text-gray-500 mb-6">Enter your Order ID and email to see delivery status and details.</p>
+
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for message in messages %}
+            <div class="px-4 py-2 rounded text-sm {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="get" action="" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        {% csrf_token %}
+        <div class="sm:col-span-1">
+          <label for="id_order_id" class="block text-sm font-medium text-gray-700">Order ID</label>
+          <input id="id_order_id" name="order_id" type="text" required class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:border-orange-500 focus:ring-orange-500" placeholder="e.g. ORD12345" value="{{ request.GET.order_id }}">
+        </div>
+
+        <div class="sm:col-span-1">
+          <label for="id_email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input id="id_email" name="email" type="email" required class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:border-orange-500 focus:ring-orange-500" placeholder="you@example.com" value="{{ request.GET.email }}">
+        </div>
+
+        <div class="sm:col-span-1">
+          <button type="submit" class="w-full bg-orange-500 text-white px-4 py-2 rounded-full shadow hover:bg-orange-600">Track</button>
+        </div>
+      </form>
+
+      {% if order is not None %}
+        <div class="mt-6 border-t pt-4">
+          {% if order.found %}
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">Order {{ order.id }}</h3>
+                <p class="text-sm text-gray-600">Placed: {{ order.placed_at }}</p>
+                <p class="text-sm text-gray-600">Email: {{ order.email }}</p>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-600">{{ order.status }}</span>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-3">
+              <div class="text-sm text-gray-700"><strong>Estimated delivery:</strong> {{ order.eta }}</div>
+              <div class="text-sm text-gray-700"><strong>Items:</strong></div>
+              <ul class="list-disc pl-5 text-sm text-gray-700">
+                {% for item in order.items %}
+                  <li>{{ item.quantity }} × {{ item.name }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+          {% else %}
+            <div class="mt-4 text-sm text-gray-700">No order found with that ID and email. Please check and try again.</div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="mt-6 text-sm text-gray-500">
+        <p>If you need help, email <a href="mailto:info@example.com" class="text-orange-500">info@example.com</a> or call +1 555-555-5555.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock maincontent %}

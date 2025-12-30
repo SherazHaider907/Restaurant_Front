@@ -1,0 +1,84 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+{% block hero %}
+<section class="bg-linear-to-b from-orange-100 via-orange-50 to-white">
+  <div class="container mx-auto px-6 py-16 flex flex-col lg:flex-row items-center gap-8">
+    <div class="lg:w-1/2">
+      <h1 class="text-4xl lg:text-5xl font-bold text-gray-800 leading-tight">Welcome to Our Restaurant</h1>
+      <p class="mt-4 text-xl text-gray-600">Good food is the foundation of genuine happiness.</p>
+      <div class="mt-6 flex gap-4">
+        <a href="#" class="bg-orange-500 text-white px-6 py-3 rounded-full shadow hover:bg-orange-600">Order Now</a>
+        <a href="#" class="border border-orange-500 text-orange-500 px-6 py-3 rounded-full hover:bg-orange-50">View Menu</a>
+      </div>
+      <div class="mt-6 flex gap-6 text-sm text-gray-500">
+        <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l3-8H6.4"/></svg> Fast delivery</span>
+        <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Fresh ingredients</span>
+      </div>
+    </div>
+    <div class="lg:w-1/2 mt-8 lg:mt-0 flex justify-center">
+      <img src="{% static 'core/images/paneer.jpg' %}" alt="paneer" class="w-full max-w-md rounded-lg shadow-lg object-cover">
+    </div>
+  </div>
+</section>
+{% endblock hero %} 
+
+{% block maincontent %}
+<section class="container mx-auto px-6 py-12">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Popular Dishes</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white rounded-lg shadow hover:shadow-lg overflow-hidden">
+      <img src="{% static 'core/images/pasta.jpg' %}" alt="Pasta" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold text-lg">Pasta</h3>
+        <p class="text-sm text-gray-500">A rich and creamy delight.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-orange-500 font-bold">$8.99</span>
+          <a href="#" class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm">Add</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-lg overflow-hidden">
+      <img src="{% static 'core/images/tandoori.jpg' %}" alt="Tandoori" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold text-lg">Tandoori Delights</h3>
+        <p class="text-sm text-gray-500">Smoky and spiced to perfection.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-orange-500 font-bold">$12.50</span>
+          <a href="#" class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm">Add</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-lg overflow-hidden">
+      <img src="{% static 'core/images/gulab.jpg' %}" alt="Dessert" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold text-lg">Gulab Jamun</h3>
+        <p class="text-sm text-gray-500">Sweet syrup-soaked dumplings.</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-orange-500 font-bold">$4.00</span>
+          <a href="#" class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm">Add</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% comment %} about section {% endcomment %}
+<section class="bg-orange-50 py-12">
+  <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-8">
+    <div class="lg:w-1/2">
+      <img src="{% static 'core/images/restorent.jpg' %}" alt="Restaurant Interior" class="w-full rounded-lg shadow-lg object-cover">
+    </div>
+    <div class="lg:w-1/2">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">About Our Restaurant</h2>
+      <p class="text-gray-600 mb-4">Established in 1990, our restaurant has been serving delicious meals made from fresh ingredients. Our chefs are passionate about creating dishes that bring joy to our customers.</p>
+      <a href="#" class="bg-orange-500 text-white px-6 py-3 rounded-full shadow hover:bg-orange-600">Learn More</a>
+    </div>
+  </div>
+
+</section>
+{% endblock maincontent %}
